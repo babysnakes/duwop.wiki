@@ -48,6 +48,13 @@ Double click on the certificate and a window with certificate info will open. Ex
 Close the window and approve the dialog box. Now your new certificated is
 trusted.
 
+##### Deleting Certificates from Keychain
+
+In order to delete a certificate from *Keychain Access* locate the certificate
+bby using the search field (search for `Duwop`), identify the right certificate
+to delete (e.g. if you have more then one - old and new - select the expired
+one) and press *Backspace*. It will prompt you to approve.
+
 #### Configuring Other Runtimes / Browsers
 We will document these as needed. If you know how to configure specific browser
 or runtime please open a ticket or update this section.
