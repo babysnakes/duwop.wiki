@@ -9,6 +9,18 @@
   reload the https service in order to have certificate for newly configured
   services.
 
+### Reloading the Service to Generate Certificates for New Services
+
+Currently the only way to generate certificates for new services is to restart
+the entire service. This will change soon.
+
+Restarting the service:
+```bash
+launchctl unload ~/Library/LaunchAgents/io.duwop.plist
+launchctl load ~/Library/LaunchAgents/io.duwop.plist
+```
+
+
 ### How to Configure my Macos to Trust My Self-Signed Certificate?
 
 Trusting self-signed certificate is a moving target. I checked how similar
