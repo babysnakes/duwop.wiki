@@ -23,10 +23,20 @@ launchctl load ~/Library/LaunchAgents/io.duwop.plist
 
 ### How to Configure my Macos to Trust My Self-Signed Certificate?
 
+> Update: Actually [powprox][] had it right. Starting at `duwop 0.4.1-beta1`
+> setup now installs the certificate correctly (at least for recent versions of
+> macos). If Safari/Chrome doesn't work after setup first follow the
+> instructions to [delete the certificate][delcert] and then follow the
+> instructions to [configure keychain access][keychain-conf].
+
+[delcert]: #deleting-certificates-from-keychain
+[keychain-conf]: #configuring-keychain-access
+
 Trusting self-signed certificate is a moving target. I checked how similar
 projects ([puma-dev][], [powprox][]) are handling this but this method doesn't
-seem to work anymore. Also, different browsers and runtimes have different
-methods to handle trusting certificates:
+seem to work anymore (see update at the beginning of the section). Also,
+different browsers and runtimes have different methods to handle trusting
+certificates:
 * Safari and Chrome seems to trust whatever is configured in *Keychain Access*.
 * Firefox has it's own method for handling certificates.
 * Some runtimes that come with mac (*ruby*, *python*) support the *Keychain
