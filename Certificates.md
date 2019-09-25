@@ -1,42 +1,43 @@
 ## Trusting self signed certificate
 
+> Note: This applies to versions from 0.5.0-beta and forward. In the rare
+> occasion that you nave earlier version please upgrade.
+
 *Duwop* Handles certificates in the following manner:
 * During setup (and every year) we will generate a self-signed CA which you
-  should configure your computer to trust.
+  should configure your computer and runtimes to trust.
 * Every time *Duwop* starts it generates temporary certificate using the above
   created CA for every saved service (accepting names: `<service-name>.test` and
   `*.<service-name>.test` for each service). The implication is that you have to
-  reload the https service in order to have certificate for newly configured
-  services.
+  perform additional step in order to have new services served with SSL before
+  _Duwop_ is restarted because of login or restart. This is indicated when you
+  run the `link` or `proxy` _duwopctl_ sub-commands.
 
-### Reloading the Service to Generate Certificates for New Services
+### Refreshing the Certificate After Adding New Services
 
-Currently the only way to generate certificates for new services is to restart
-the entire service. This will change soon.
+Every time you add a new service (either by running the `link` or `proxy`
+sub-commands or by linking a directory manually) it's not automatically accepted
+by the HTTPS server (this might change in the future). In order to reload the
+certificate please run:
 
-Restarting the service:
 ```bash
-launchctl unload ~/Library/LaunchAgents/io.duwop.plist
-launchctl load ~/Library/LaunchAgents/io.duwop.plist
+duwopctl reload-ssl
 ```
 
 
-### How to Configure my Macos to Trust My Self-Signed Certificate?
+### How to Configure Browsers and Runtimes to Trust Self-Signed Certificate?
 
-> Update: Actually [powprox][] had it right. Starting at `duwop 0.4.1-beta1`
-> setup now installs the certificate correctly (at least for recent versions of
-> macos). If Safari/Chrome doesn't work after setup first follow the
-> instructions to [delete the certificate][delcert] and then follow the
-> instructions to [configure keychain access][keychain-conf].
+During first setup a new CA certificate is generated and added as trusted to
+_Keychain Access_. Bellow there are instructions to [delete the
+certificate][delcert] and then to [manually configure keychain
+access][keychain-conf] if for some reason this didn't work correctly.
 
 [delcert]: #deleting-certificates-from-keychain
 [keychain-conf]: #configuring-keychain-access
 
-Trusting self-signed certificate is a moving target. I checked how similar
-projects ([puma-dev][], [powprox][]) are handling this but this method doesn't
-seem to work anymore (see update at the beginning of the section). Also,
-different browsers and runtimes have different methods to handle trusting
-certificates:
+Trusting self-signed certificate is a moving target. Different browsers and
+runtimes have different methods to handle trusting certificates:
+
 * Safari and Chrome seems to trust whatever is configured in *Keychain Access*.
 * Firefox has it's own method for handling certificates.
 * Some runtimes that come with mac (*ruby*, *python*) support the *Keychain
@@ -45,7 +46,10 @@ certificates:
 * *Go* compiled via *homebrew* supports *Keychain Access*.
 * etc ...
 
-#### Configuring Keychain Access[](#cert-help)
+> Please report any additional environment that is/isn't supported by this setup
+> and preferably add instructions on how to setup.
+
+#### Manually Configuring Keychain Access[](#cert-help)
 
 During setup (unless your indicated to skip TLS) a CA (Certificate Authority)
 key/certificate is created. We need to import it to *Keychain Access*.
